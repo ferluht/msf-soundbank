@@ -14,4 +14,4 @@ Browser-based programmer for the WT588-based MSF SoundBank card. Drop in audio f
 - **Save project…** and **Open project…** keep your work. **Load .bin…** reads an existing firmware.
 - **Build firmware (.bin)** produces the image to flash. Capacity is 4 MB and 510 phrases.
 
-This repository contains only the built static site (`index.html`, `assets/`).
+This repository contains only the built site: one self-contained `index.html` (also works opened straight from disk, no server).
