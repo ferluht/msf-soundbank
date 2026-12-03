@@ -1,10 +1,10 @@
-# MSF CardSynth programmer
+# MSF SoundBank programmer
 
-Browser-based programmer for the WT588-based CardSynth sound card. Drop in audio files, assign them to keys on the board, and build a firmware `.bin`. It runs entirely in your browser, so nothing is uploaded.
+Browser-based programmer for the WT588-based MSF SoundBank card. Drop in audio files, assign them to keys on the board, and build a firmware `.bin`. It runs entirely in your browser, so nothing is uploaded.
 
 **Live: https://ferluht.github.io/cardsynth-programmer/**
 
-![CardSynth programmer](screenshot.png)
+![SoundBank programmer](screenshot.png)
 
 ## Usage
 
