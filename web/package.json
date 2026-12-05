@@ -1,0 +1,17 @@
+{
+  "name": "wt588-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test test/golden.test.ts test/render.test.ts",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "playwright-core": "^1.63.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+/* The card preview: the real board drawing with a transparent button over each of the 12 switches. Shared by both pages. */
+:root{--down:#f2b84b;--kb-warn:#f5a85a}
+.card{position:relative;width:min(100%,760px);aspect-ratio:1552.3/990.8;container-type:inline-size;color:#d9e2ec;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:3.5%/5.5%}
+.card .board{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+.card-hint{text-align:center;margin-top:6px}
+/* --u: one board unit in px; keys are positioned in board units */
+.keyboard{--u:calc(100cqw / 1552.3);position:absolute;inset:0}
+.key{font:inherit;color:inherit;background:none;cursor:pointer;border:none;padding:0;position:absolute;width:calc(var(--u) * 140);height:calc(var(--u) * 225);
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:calc(var(--u) * 118);-webkit-tap-highlight-color:transparent}
+/* the ring over the switch body */
+.key::before{content:'';position:absolute;top:0;left:50%;width:calc(var(--u) * 110);height:calc(var(--u) * 110);margin-left:calc(var(--u) * -55);border-radius:12%;border:3px solid transparent;box-sizing:border-box;transition:background .1s,border-color .1s}
+.key:hover::before{border-color:rgba(255,255,255,.35)}
+.key.sel::before{border-color:var(--accent)}
+.key.over::before{border:3px dashed var(--accent);background:rgba(76,141,255,.2)}
+.key.down::before,.key:active::before{background:rgba(242,184,75,.45);border-color:var(--down)}
+.key .nn{font-weight:700;font-size:clamp(10px,calc(var(--u) * 26),16px)}
+.key .ad{font:clamp(9px,calc(var(--u) * 20),12px) ui-monospace,monospace;opacity:.8}
+.key .sub{font-size:clamp(9px,calc(var(--u) * 20),12px);opacity:.85;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.key.empty .nn{opacity:.75}
+.key.busy{animation:pulse 1s ease-in-out infinite}
+.key .dot{position:absolute;top:calc(var(--u) * -4);left:calc(50% + var(--u) * 40);width:calc(var(--u) * 16);height:calc(var(--u) * 16);border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #000}
+.key .warn{position:absolute;top:calc(var(--u) * 2);left:calc(50% + var(--u) * 30);font:700 12px system-ui;color:var(--kb-warn)}
+@keyframes pulse{50%{opacity:.55}}
+
+/* brand under the USB port: MSF logo + name */
+.brand{--u:calc(100cqw / 1552.3);position:absolute;left:calc(var(--u) * 700);top:calc(var(--u) * 342);transform:translate(-50%,-50%);height:calc(var(--u) * 60);display:flex;align-items:baseline;gap:calc(var(--u) * 14);pointer-events:none;color:#e8e8e8}
+.brand img{height:100%;width:auto;transform:translateY(4%)}  /* letters of the logo end at 96% of its height: text baseline = their bottom edge */
+.brand span{font:700 calc(var(--u) * 46)/1 system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+/* board controls */
+.controls{--u:calc(100cqw / 1552.3);position:absolute;inset:0;pointer-events:none}
+.controls>*{pointer-events:auto}
+.ctl{position:absolute;transform:translate(-50%,-50%);cursor:pointer;padding:0;border:3px solid transparent;background:none}
+.ctl.stop{width:calc(var(--u) * 110);height:calc(var(--u) * 110);border-radius:12%;color:inherit}
+.ctl.stop:hover{border-color:rgba(255,255,255,.35)}
+.ctl.stop:active{background:rgba(224,60,50,.45);border-color:#e5534b}
+.ctl.knob{width:calc(var(--u) * 250);height:calc(var(--u) * 250);border-radius:50%;touch-action:none;cursor:grab}
+.ctl.knob:hover,.ctl.knob:focus-visible{border-color:rgba(255,255,255,.3);outline:none}
+/* pointer notch rotating with the knob; sits over the drawn knob's own marker */
+.ctl.knob i{position:absolute;inset:0;transform:rotate(var(--rot,0deg));pointer-events:none}
+.ctl.knob i::after{content:'';position:absolute;left:50%;top:6%;width:calc(var(--u) * 14);height:calc(var(--u) * 52);margin-left:calc(var(--u) * -7);border-radius:3px;background:var(--down);box-shadow:0 0 0 2px #000}
+.knob-read{position:absolute;transform:translateX(-50%);font:600 clamp(10px,calc(var(--u) * 24),14px) ui-monospace,monospace;color:#d9e2ec;opacity:.85;white-space:nowrap}

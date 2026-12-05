@@ -1,0 +1,11 @@
+# local only: reverse-engineering workspace, vendor project files and samples stay out of the public repo
+/re/
+/projt/
+/samples/
+/test_image/
+/.venv/
+node_modules/
+web/dist/
+__pycache__/
+*.pyc
+.bwprobe
